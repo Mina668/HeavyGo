@@ -1,0 +1,24 @@
+﻿@page
+@model RegisterDriverDetailsModel
+<h2>Driver Vehicle Details</h2>
+<form method="post">
+    <div class="form-group mb-3">
+        <label>Vehicle Type</label>
+        <input asp-for="VehicleType" class="form-control" />
+    </div>
+
+
+    <div class="form-group mb-3">
+        <label>License ID</label>
+        <input asp-for="LicenseID" class="form-control" />
+    </div>
+
+
+    <div class="form-group mb-3">
+        <label>Plate Number</label>
+        <input asp-for="PlateNumber" class="form-control" />
+    </div>
+
+
+    <button type="submit" class="btn btn-primary">Next</button>
+</form>

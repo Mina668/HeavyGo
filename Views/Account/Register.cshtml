@@ -1,0 +1,39 @@
+﻿@model HeavyGo_Project.ViewModels.RegisterViewModel
+@{
+    ViewBag.Title = "Register";
+}
+
+<h2>Register</h2>
+
+<form asp-action="Register" method="post">
+    <div>
+        <label>Username</label>
+        <input asp-for="Username" class="form-control" />
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password" class="form-control" />
+    </div>
+
+    <div>
+        <label>Confirm Password</label>
+        <input asp-for="ConfirmPassword" type="password" class="form-control" />
+    </div>
+
+    <div>
+        <label>Role</label>
+        <select asp-for="Role" class="form-control">
+            <option value="Client">Client</option>
+            <option value="Driver">Driver</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Next</button>
+</form>
+    

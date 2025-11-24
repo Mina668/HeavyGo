@@ -1,0 +1,24 @@
+﻿@page
+@model RegisterUserDetailsModel
+<h2>User Details</h2>
+<form method="post" enctype="multipart/form-data">
+    <div class="form-group mb-3">
+        <label>Full Name</label>
+        <input asp-for="FullName" class="form-control" />
+    </div>
+
+
+    <div class="form-group mb-3">
+        <label>National ID</label>
+        <input asp-for="NationalId" class="form-control" />
+    </div>
+
+
+    <div class="form-group mb-3">
+        <label>Profile Picture</label>
+        <input asp-for="ProfilePicture" type="file" class="form-control" />
+    </div>
+
+
+    <button type="submit" class="btn btn-primary">Finish Registration</button>
+</form>

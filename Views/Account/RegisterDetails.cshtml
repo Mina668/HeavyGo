@@ -1,0 +1,49 @@
+﻿@model HeavyGo_Project.ViewModels.RegisterDetailsViewModel
+
+<h2>Complete Registration</h2>
+
+<form asp-action="RegisterDetails" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="UserId" />
+    <input type="hidden" asp-for="Role" />
+
+    @if (Model.Role == "Client")
+    {
+        <h3>Client Information</h3>
+
+        <div>
+            <label>Full Name</label>
+            <input asp-for="FullName" class="form-control" />
+        </div>
+
+        <div>
+            <label>Phone Number</label>
+            <input asp-for="PhoneNumber" class="form-control" />
+        </div>
+
+        <div>
+            <label>Profile Image</label>
+            <input asp-for="ProfileImage" type="file" class="form-control" />
+        </div>
+    }
+    else
+    {
+        <h3>Driver Information</h3>
+
+        <div>
+            <label>Vehicle Type</label>
+            <input asp-for="VehicleType" class="form-control" />
+        </div>
+
+        <div>
+            <label>Plate Number</label>
+            <input asp-for="VehicleNumberPlate" class="form-control" />
+        </div>
+
+        <div>
+            <label>License ID</label>
+            <input asp-for="LicenseId" class="form-control" />
+        </div>
+    }
+
+    <button type="submit" class="btn btn-success mt-3">Finish</button>
+</form>

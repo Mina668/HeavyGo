@@ -1,0 +1,94 @@
+﻿@model HeavyGo_Project.Models.OrderViewModel
+
+<h2>Place a New Order</h2>
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDKbAzEQxZlvR0b4wfAWgcfs5ocdsOt2ds&libraries=places&callback=initMap" async defer></script>
+
+
+<form asp-action="Create" method="post">
+    <div class="form-group mb-2">
+        <label>Pickup Location</label>
+        <input id="pickupInput" type="text" class="form-control" placeholder="Enter pickup address" />
+        <input type="hidden" asp-for="PickupLat" id="PickupLat" />
+        <input type="hidden" asp-for="PickupLng" id="PickupLng" />
+    </div>
+
+    <div class="form-group mb-2">
+        <label>Destination</label>
+        <input id="destInput" type="text" class="form-control" placeholder="Enter destination address" />
+        <input type="hidden" asp-for="DestLat" id="DestLat" />
+        <input type="hidden" asp-for="DestLng" id="DestLng" />
+    </div>
+
+    <div id="map" style="height: 500px; width: 100%; margin-bottom:10px;"></div>
+
+
+    <button type="submit" class="btn btn-primary mt-3">Place Order</button>
+</form>
+
+<script>
+        let map;
+    let pickupMarker, destMarker;
+    let pickupAutocomplete, destAutocomplete;
+
+    function initMap() {
+        let defaultLat = 30.0444; // Cairo fallback
+        let defaultLng = 31.2357;
+
+        map = new google.maps.Map(document.getElementById("map"), {
+            center: { lat: defaultLat, lng: defaultLng },
+            zoom: 14,
+            mapTypeId: google.maps.MapTypeId.HYBRID
+        });
+
+        // Try user's geolocation
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    map.setCenter({
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude
+                    });
+                }
+            );
+        }
+
+        // Initialize autocomplete for pickup
+        pickupAutocomplete = new google.maps.places.Autocomplete(document.getElementById("pickupInput"));
+        pickupAutocomplete.bindTo("bounds", map);
+        pickupAutocomplete.addListener("place_changed", function () {
+            const place = pickupAutocomplete.getPlace();
+            if (!place.geometry) return;
+
+            if (pickupMarker) pickupMarker.setMap(null);
+            pickupMarker = new google.maps.Marker({
+                map: map,
+                position: place.geometry.location,
+                label: "P"
+            });
+
+            document.getElementById("PickupLat").value = place.geometry.location.lat();
+            document.getElementById("PickupLng").value = place.geometry.location.lng();
+            map.setCenter(place.geometry.location);
+        });
+
+        // Initialize autocomplete for destination
+        destAutocomplete = new google.maps.places.Autocomplete(document.getElementById("destInput"));
+        destAutocomplete.bindTo("bounds", map);
+        destAutocomplete.addListener("place_changed", function () {
+            const place = destAutocomplete.getPlace();
+            if (!place.geometry) return;
+
+            if (destMarker) destMarker.setMap(null);
+            destMarker = new google.maps.Marker({
+                map: map,
+                position: place.geometry.location,
+                label: "D"
+            });
+
+            document.getElementById("DestLat").value = place.geometry.location.lat();
+            document.getElementById("DestLng").value = place.geometry.location.lng();
+            map.setCenter(place.geometry.location);
+        });
+    }
+
+</script>

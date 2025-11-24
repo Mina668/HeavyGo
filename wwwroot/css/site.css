@@ -1,0 +1,43 @@
+body {
+    background: linear-gradient(180deg, #f7fbff 0%, #f4f7fb 100%);
+    color: #1f2937;
+}
+
+.card-ghost {
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(17,24,39,0.06);
+    background: #fff;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.status-Pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-Accepted {
+    background: #cff4fc;
+    color: #055160;
+}
+
+.status-InTransit {
+    background: #dbeafe;
+    color: #1e3a8a;
+}
+
+.status-Delivered {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-Cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
